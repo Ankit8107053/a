@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuraAI – Generate</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/generate.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="app-body">
+
+  <!-- ===== APP NAVBAR ===== -->
+  <nav class="app-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Aura<span class="accent">AI</span></span>
+      </a>
+      <div class="app-nav-tabs">
+        <button class="app-tab active" data-tab="image">
+          <i class="fa-solid fa-image"></i> Text to Image
+        </button>
+        <button class="app-tab" data-tab="video">
+          <i class="fa-solid fa-video"></i> Text to Video
+        </button>
+      </div>
+      <div class="app-nav-right">
+        <div class="credit-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="credits">50 Credits</span>
+        </div>
+        <div class="user-avatar">A</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN APP ===== -->
+  <div class="app-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">
+          <i class="fa-solid fa-sliders"></i> Settings
+        </div>
+
+        <!-- Image Settings -->
+        <div id="image-settings" class="settings-panel">
+          <div class="setting-group">
+            <label>Art Style</label>
+            <div class="style-grid">
+              <div class="style-item active" data-style="realistic">
+                <img src="https://picsum.photos/seed/s1/60/60" alt="Realistic"/>
+                <span>Realistic</span>
+              </div>
+              <div class="style-item" data-style="anime">
+                <img src="https://picsum.photos/seed/s2/60/60" alt="Anime"/>
+                <span>Anime</span>
+              </div>
+              <div class="style-item" data-style="digital">
+                <img src="https://picsum.photos/seed/s3/60/60" alt="Digital"/>
+                <span>Digital Art</span>
+              </div>
+              <div class="style-item" data-style="oil">
+                <img src="https://picsum.photos/seed/s4/60/60" alt="Oil"/>
+                <span>Oil Paint</span>
+              </div>
+              <div class="style-item" data-style="sketch">
+                <img src="https://picsum.photos/seed/s5/60/60" alt="Sketch"/>
+                <span>Sketch</span>
+              </div>
+              <div class="style-item" data-style="watercolor">
+                <img src="https://picsum.photos/seed/s6/60/60" alt="Watercolor"/>
+                <span>Watercolor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Image Size</label>
+            <div class="ratio-grid">
+              <button class="ratio-btn active" data-ratio="1:1">
+                <div class="ratio-box ratio-square"></div>
+                <span>1:1</span>
+              </button>
+              <button class="ratio-btn" data-ratio="16:9">
+                <div class="ratio-box ratio-wide"></div>
+                <span>16:9</span>
+              </button>
+              <button class="ratio-btn" data-ratio="9:16">
+                <div class="ratio-box ratio-tall"></div>
+                <span>9:16</span>
+              </button>
+              <button class="ratio-btn" data-ratio="4:3">
+                <div class="ratio-box ratio-standard"></div>
+                <span>4:3</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Quality</label>
+            <div class="quality-selector">
+              <button class="quality-btn active" data-q="standard">Standard</button>
+              <button class="quality-btn" data-q="hd">HD</button>
+              <button class="quality-btn" data-q="4k">4K</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Number of Images <span class="setting-value" id="img-count-val">4</span></label>
+            <input type="range" min="1" max="8" value="4" class="range-slider" id="img-count" />
+          </div>
+
+          <div class="setting-group">
+            <label>Creativity <span class="setting-value" id="creativity-val">7</span></label>
+            <input type="range" min="1" max="10" value="7" class="range-slider" id="creativity" />
+          </div>
+        </div>
+
+        <!-- Video Settings -->
+        <div id="video-settings" class="settings-panel hidden">
+          <div class="setting-group">
+            <label>Video Style</label>
+            <div class="video-style-select">
+              <select class="custom-select" id="video-style">
+                <option>Cinematic</option>
+                <option>Anime</option>
+                <option>Documentary</option>
+                <option>Cartoon</option>
+                <option>Realistic</option>
+                <option>Fantasy</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Duration</label>
+            <div class="duration-grid">
+              <button class="dur-btn active" data-dur="5s">5s</button>
+              <button class="dur-btn" data-dur="10s">10s</button>
+              <button class="dur-btn" data-dur="30s">30s</button>
+              <button class="dur-btn" data-dur="60s">60s</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Aspect Ratio</label>
+            <div class="ratio-grid">
+              <button class="ratio-btn active" data-ratio="16:9">
+                <div class="ratio-box ratio-wide"></div>
+                <span>16:9</span>
+              </button>
+              <button class="ratio-btn" data-ratio="9:16">
+                <div class="ratio-box ratio-tall"></div>
+                <span>9:16</span>
+              </button>
+              <button class="ratio-btn" data-ratio="1:1">
+                <div class="ratio-box ratio-square"></div>
+                <span>1:1</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Camera Motion</label>
+            <div class="camera-grid">
+              <button class="cam-btn active"><i class="fa-solid fa-expand"></i><span>Static</span></button>
+              <button class="cam-btn"><i class="fa-solid fa-arrows-left-right"></i><span>Pan</span></button>
+              <button class="cam-btn"><i class="fa-solid fa-arrows-up-down"></i><span>Tilt</span></button>
+              <button class="cam-btn"><i class="fa-solid fa-magnifying-glass-plus"></i><span>Zoom In</span></button>
+              <button class="cam-btn"><i class="fa-solid fa-rotate"></i><span>Orbit</span></button>
+              <button class="cam-btn"><i class="fa-solid fa-wave-square"></i><span>Handheld</span></button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label>Motion Intensity <span class="setting-value" id="motion-val">5</span></label>
+            <input type="range" min="1" max="10" value="5" class="range-slider" id="motion-intensity" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt Tips -->
+      <div class="sidebar-section">
+        <div class="sidebar-title"><i class="fa-solid fa-lightbulb"></i> Prompt Tips</div>
+        <div class="tips-list">
+          <div class="tip">✨ Be specific about lighting & mood</div>
+          <div class="tip">🎨 Mention art style or artist reference</div>
+          <div class="tip">📐 Describe composition & perspective</div>
+          <div class="tip">🌈 Include color palette preferences</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="app-main">
+
+      <!-- Prompt Area -->
+      <div class="prompt-section">
+        <div class="prompt-header">
+          <h2 id="page-title">
+            <i class="fa-solid fa-image"></i>
+            <span>Generate Image</span>
+          </h2>
+          <div class="prompt-actions-top">
+            <button class="btn-small" id="surprise-btn">
+              <i class="fa-solid fa-dice"></i> Surprise Me
+            </button>
+            <button class="btn-small" id="clear-btn">
+              <i class="fa-solid fa-trash"></i> Clear
+            </button>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <textarea
+            id="main-prompt"
+            placeholder="Describe your image... e.g. 'A majestic snow leopard on mountain peaks at golden hour, cinematic lighting, ultra detailed, 8K'"
+            rows="4"
+          ></textarea>
+          <div class="prompt-footer">
+            <div class="char-count"><span id="char-count">0</span> / 500</div>
+            <button class="btn btn-primary generate-btn" id="generate-btn">
+              <span class="btn-text"><i class="fa-solid fa-sparkles"></i> Generate</span>
+              <span class="btn-loading hidden"><i class="fa-solid fa-spinner fa-spin"></i> Generating...</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Negative Prompt -->
+        <div class="negative-prompt-toggle">
+          <button class="toggle-neg" id="neg-toggle">
+            <i class="fa-solid fa-minus-circle"></i> Add Negative Prompt
+          </button>
+        </div>
+        <div class="negative-prompt hidden" id="neg-prompt-box">
+          <textarea id="neg-prompt" placeholder="Things to avoid... e.g. 'blurry, low quality, distorted faces'" rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- Prompt Examples -->
+      <div class="examples-section">
+        <div class="examples-label"><i class="fa-solid fa-fire"></i> Try these prompts:</div>
+        <div class="examples-list" id="examples-list">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Results Area -->
+      <div class="results-section" id="results-section">
+        <div class="results-header">
+          <h3>Your Creations</h3>
+          <button class="btn-small" id="download-all" style="display:none;">
+            <i class="fa-solid fa-download"></i> Download All
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3>Your canvas awaits</h3>
+          <p>Write a prompt above and click Generate to create stunning AI art</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state hidden" id="loading-state">
+          <div class="loading-animation">
+            <div class="loading-rings">
+              <div class="ring ring-1"></div>
+              <div class="ring ring-2"></div>
+              <div class="ring ring-3"></div>
+            </div>
+            <div class="loading-text">
+              <p id="loading-message">Crafting your masterpiece...</p>
+              <div class="loading-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+              <span id="progress-percent">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div class="results-grid hidden" id="results-grid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ===== IMAGE MODAL ===== -->
+  <div class="modal-overlay hidden" id="image-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <img src="" alt="Preview" id="modal-img" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-download">
+          <i class="fa-solid fa-download"></i> Download
+        </button>
+        <button class="btn btn-outline" id="modal-regenerate">
+          <i class="fa-solid fa-rotate"></i> Regenerate
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/generate.js"></script>
+</body>
+</html>

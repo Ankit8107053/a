@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuraAI – Text to Image & Video Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Aura<span class="accent">AI</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="generate.html" class="btn btn-ghost">Try Free</a>
+        <a href="generate.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>AI-Powered Creative Studio</span>
+      </div>
+      <h1 class="hero-title">
+        Turn Your Words Into<br>
+        <span class="gradient-text">Stunning Visuals</span>
+      </h1>
+      <p class="hero-subtitle">
+        Generate breathtaking images and cinematic videos from simple text prompts.<br>
+        No design skills needed — just your imagination.
+      </p>
+      <div class="hero-actions">
+        <a href="generate.html" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-sparkles"></i> Start Creating Free
+        </a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">
+          <i class="fa-solid fa-play"></i> See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>2M+</strong>
+          <span>Images Created</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>500K+</strong>
+          <span>Videos Generated</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>150K+</strong>
+          <span>Happy Creators</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-cards">
+        <div class="float-card card-1">
+          <img src="https://picsum.photos/seed/aura1/300/200" alt="AI Generated" />
+          <div class="card-tag"><i class="fa-solid fa-image"></i> Image</div>
+        </div>
+        <div class="float-card card-2">
+          <img src="https://picsum.photos/seed/aura2/260/180" alt="AI Generated" />
+          <div class="card-tag"><i class="fa-solid fa-video"></i> Video</div>
+        </div>
+        <div class="float-card card-3">
+          <img src="https://picsum.photos/seed/aura3/280/190" alt="AI Generated" />
+          <div class="card-tag"><i class="fa-solid fa-image"></i> Image</div>
+        </div>
+        <div class="prompt-bubble">
+          <i class="fa-solid fa-comment-dots"></i>
+          <span>"A magical forest at golden hour..."</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Features</div>
+        <h2>Everything You Need to Create</h2>
+        <p>Powerful AI tools crafted for creators, designers, and storytellers.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card featured">
+          <div class="feature-icon">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3>Text to Image</h3>
+          <p>Describe any scene, style, or concept and watch AuraAI paint it to life in seconds with stunning realism.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Photorealistic quality</li>
+            <li><i class="fa-solid fa-check"></i> Multiple art styles</li>
+            <li><i class="fa-solid fa-check"></i> HD & 4K resolution</li>
+          </ul>
+          <a href="generate.html?tab=image" class="feature-link">Try Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card featured">
+          <div class="feature-icon video-icon">
+            <i class="fa-solid fa-video"></i>
+          </div>
+          <h3>Text to Video</h3>
+          <p>Transform your scripts and ideas into smooth, cinematic video clips with AI-driven motion and storytelling.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> Up to 60s clips</li>
+            <li><i class="fa-solid fa-check"></i> Cinematic motion</li>
+            <li><i class="fa-solid fa-check"></i> Multiple aspect ratios</li>
+          </ul>
+          <a href="generate.html?tab=video" class="feature-link">Try Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <h3>Style Control</h3>
+          <p>Fine-tune every aspect — from artistic style and mood to lighting and color palette.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3>Instant Generation</h3>
+          <p>Get results in seconds, not minutes. Our optimized AI pipeline delivers speed without compromise.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3>Batch Create</h3>
+          <p>Generate multiple variations at once and pick your favorite from a rich set of outputs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+          </div>
+          <h3>Easy Export</h3>
+          <p>Download your creations in any format — PNG, JPG, MP4, or share directly to social media.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Process</div>
+        <h2>How It Works</h2>
+        <p>Three simple steps to bring your vision to life.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fa-solid fa-keyboard"></i></div>
+          <h3>Write Your Prompt</h3>
+          <p>Describe your vision in plain language. Be as simple or as detailed as you like.</p>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3>AI Processes</h3>
+          <p>Our advanced AI model interprets your words and generates stunning visual content.</p>
+        </div>
+        <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fa-solid fa-download"></i></div>
+          <h3>Download & Share</h3>
+          <p>Your creation is ready! Download in high quality or share directly with the world.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Gallery</div>
+        <h2>Created With AuraAI</h2>
+        <p>Real outputs from real prompts. The possibilities are endless.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item tall"><img src="https://picsum.photos/seed/g1/400/600" alt="AI Art"/><div class="gallery-overlay"><span>"Neon cyberpunk city at night"</span></div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/g2/400/300" alt="AI Art"/><div class="gallery-overlay"><span>"Serene mountain lake at sunrise"</span></div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/g3/400/300" alt="AI Art"/><div class="gallery-overlay"><span>"Abstract watercolor flowers"</span></div></div>
+        <div class="gallery-item wide"><img src="https://picsum.photos/seed/g4/800/400" alt="AI Art"/><div class="gallery-overlay"><span>"Epic fantasy dragon over clouds"</span></div></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/g5/400/300" alt="AI Art"/><div class="gallery-overlay"><span>"Cozy cafe in Paris rain"</span></div></div>
+        <div class="gallery-item tall"><img src="https://picsum.photos/seed/g6/400/600" alt="AI Art"/><div class="gallery-overlay"><span>"Portrait of a futuristic warrior"</span></div></div>
+      </div>
+      <div class="gallery-cta">
+        <a href="generate.html" class="btn btn-primary btn-lg">Create Your Own <i class="fa-solid fa-sparkles"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Pricing</div>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>Start free. Scale as you grow. No hidden fees.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price"><span class="price">$0</span><span class="period">/month</span></div>
+          <div class="plan-desc">Perfect for getting started</div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> 10 images/month</li>
+            <li><i class="fa-solid fa-check"></i> 3 videos/month</li>
+            <li><i class="fa-solid fa-check"></i> Standard quality</li>
+            <li><i class="fa-solid fa-check"></i> Basic styles</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> HD Export</li>
+            <li class="disabled"><i class="fa-solid fa-xmark"></i> Priority queue</li>
+          </ul>
+          <a href="generate.html" class="btn btn-outline plan-btn">Get Started Free</a>
+        </div>
+        <div class="pricing-card popular">
+          <div class="popular-badge"><i class="fa-solid fa-fire"></i> Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price"><span class="price">$19</span><span class="period">/month</span></div>
+          <div class="plan-desc">For serious creators</div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> 500 images/month</li>
+            <li><i class="fa-solid fa-check"></i> 100 videos/month</li>
+            <li><i class="fa-solid fa-check"></i> HD & 4K quality</li>
+            <li><i class="fa-solid fa-check"></i> All art styles</li>
+            <li><i class="fa-solid fa-check"></i> HD Export</li>
+            <li><i class="fa-solid fa-check"></i> Priority queue</li>
+          </ul>
+          <a href="generate.html" class="btn btn-primary plan-btn">Start Pro Trial</a>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price"><span class="price">$99</span><span class="period">/month</span></div>
+          <div class="plan-desc">For teams & businesses</div>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited images</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited videos</li>
+            <li><i class="fa-solid fa-check"></i> 8K quality</li>
+            <li><i class="fa-solid fa-check"></i> Custom styles</li>
+            <li><i class="fa-solid fa-check"></i> API access</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated support</li>
+          </ul>
+          <a href="generate.html" class="btn btn-outline plan-btn">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-blob"></div>
+        <h2>Ready to Create Something<br><span class="gradient-text">Extraordinary?</span></h2>
+        <p>Join 150,000+ creators who are already transforming their ideas into stunning visuals.</p>
+        <a href="generate.html" class="btn btn-white btn-lg">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Start Creating — It's Free
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="logo-text">Aura<span class="accent">AI</span></span>
+          </div>
+          <p>The world's most powerful AI creative studio for images and videos.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="link-group">
+            <h4>Product</h4>
+            <a href="#">Text to Image</a>
+            <a href="#">Text to Video</a>
+            <a href="#">API</a>
+            <a href="#">Pricing</a>
+          </div>
+          <div class="link-group">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="link-group">
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 AuraAI. All rights reserved. Built with ❤️ for creators.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
