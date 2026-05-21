@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AuraAI – Auto-Publish Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/generate.css" />
+  <link rel="stylesheet" href="css/automate.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="app-body">
+
+  <!-- ===== APP NAVBAR ===== -->
+  <nav class="app-navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Aura<span class="accent">AI</span></span>
+      </a>
+      <div class="app-nav-tabs">
+        <a href="generate.html?tab=image" class="app-tab"><i class="fa-solid fa-image"></i> Image</a>
+        <a href="generate.html?tab=video" class="app-tab"><i class="fa-solid fa-video"></i> Video</a>
+        <a href="automate.html" class="app-tab active"><i class="fa-solid fa-rocket"></i> Auto-Publish</a>
+      </div>
+      <div class="app-nav-right">
+        <div class="credit-badge">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="credits">500 Credits</span>
+        </div>
+        <div class="user-avatar">A</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== STUDIO LAYOUT ===== -->
+  <div class="studio-container">
+
+    <!-- ===== LEFT: WORKFLOW STEPPER ===== -->
+    <aside class="studio-stepper">
+      <div class="stepper-header">
+        <div class="sidebar-title"><i class="fa-solid fa-list-check"></i> Workflow</div>
+      </div>
+      <div class="stepper-list">
+        <button class="step-item active" data-step="1">
+          <span class="step-num">1</span>
+          <div class="step-info">
+            <strong>Script &amp; Topic</strong>
+            <small>What is the video about?</small>
+          </div>
+          <i class="fa-solid fa-circle-check step-check"></i>
+        </button>
+        <button class="step-item" data-step="2">
+          <span class="step-num">2</span>
+          <div class="step-info">
+            <strong>Voice &amp; Style</strong>
+            <small>TTS voice, music, scenes</small>
+          </div>
+          <i class="fa-solid fa-circle-check step-check"></i>
+        </button>
+        <button class="step-item" data-step="3">
+          <span class="step-num">3</span>
+          <div class="step-info">
+            <strong>Auto SEO</strong>
+            <small>Title, desc, hashtags, tags</small>
+          </div>
+          <i class="fa-solid fa-circle-check step-check"></i>
+        </button>
+        <button class="step-item" data-step="4">
+          <span class="step-num">4</span>
+          <div class="step-info">
+            <strong>Channels</strong>
+            <small>YouTube, TikTok, IG, FB, X</small>
+          </div>
+          <i class="fa-solid fa-circle-check step-check"></i>
+        </button>
+        <button class="step-item" data-step="5">
+          <span class="step-num">5</span>
+          <div class="step-info">
+            <strong>Schedule &amp; Publish</strong>
+            <small>Now, queue, or recurring</small>
+          </div>
+          <i class="fa-solid fa-circle-check step-check"></i>
+        </button>
+      </div>
+
+      <div class="stepper-footer">
+        <div class="auto-mode-card">
+          <div class="auto-mode-head">
+            <i class="fa-solid fa-robot"></i>
+            <span>Full Auto Pilot</span>
+            <label class="switch">
+              <input type="checkbox" id="autopilot-toggle">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <p>One click → script, video, SEO &amp; publish to every connected channel.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== CENTER: ACTIVE STEP PANEL ===== -->
+    <main class="studio-main">
+
+      <!-- ===== STEP 1: SCRIPT ===== -->
+      <section class="studio-step" data-step="1">
+        <div class="step-head">
+          <div>
+            <div class="step-tag">Step 1 of 5</div>
+            <h2><i class="fa-solid fa-pen-fancy"></i> Script &amp; Topic</h2>
+            <p>Type a topic, paste a script, or let AI write one from a single idea.</p>
+          </div>
+          <button class="btn-small" id="ai-script-btn">
+            <i class="fa-solid fa-sparkles"></i> AI Write Script
+          </button>
+        </div>
+
+        <div class="form-grid two">
+          <div class="form-field">
+            <label>Topic / Niche</label>
+            <input type="text" id="topic" placeholder="e.g. AI tools for productivity" />
+          </div>
+          <div class="form-field">
+            <label>Target Language</label>
+            <select id="language">
+              <option>English (US)</option>
+              <option>English (UK)</option>
+              <option>Hindi</option>
+              <option>Spanish</option>
+              <option>Portuguese (BR)</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Japanese</option>
+              <option>Korean</option>
+              <option>Arabic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Video Script <span class="muted">(or click "AI Write Script")</span></label>
+          <textarea id="script" rows="8" placeholder="Hook viewers in the first 3 seconds...&#10;&#10;Example:&#10;Did you know 90% of creators are wasting hours editing? Here are 5 AI tools that publish for you while you sleep..."></textarea>
+          <div class="field-foot">
+            <span class="muted"><i class="fa-solid fa-clock"></i> Estimated duration: <span id="duration-est">0s</span></span>
+            <span class="muted"><span id="script-words">0</span> words</span>
+          </div>
+        </div>
+
+        <div class="format-grid">
+          <button class="format-btn active" data-format="shorts">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <strong>Shorts / Reels / TikTok</strong>
+            <small>9:16 · 15-60s</small>
+          </button>
+          <button class="format-btn" data-format="long">
+            <i class="fa-solid fa-tv"></i>
+            <strong>YouTube Long</strong>
+            <small>16:9 · 1-30 min</small>
+          </button>
+          <button class="format-btn" data-format="square">
+            <i class="fa-solid fa-square"></i>
+            <strong>Feed Post</strong>
+            <small>1:1 · 30-90s</small>
+          </button>
+        </div>
+
+        <div class="step-nav">
+          <span></span>
+          <button class="btn btn-primary" data-next="2">Next: Voice &amp; Style <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </section>
+
+      <!-- ===== STEP 2: VOICE & STYLE ===== -->
+      <section class="studio-step hidden" data-step="2">
+        <div class="step-head">
+          <div>
+            <div class="step-tag">Step 2 of 5</div>
+            <h2><i class="fa-solid fa-microphone"></i> Voice &amp; Visual Style</h2>
+            <p>Pick a narrator voice, background music, and the visual look.</p>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>AI Narrator Voice</label>
+          <div class="voice-grid" id="voice-grid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <div class="form-grid two">
+          <div class="form-field">
+            <label>Background Music</label>
+            <select id="music">
+              <option value="upbeat">Upbeat / Energetic</option>
+              <option value="cinematic">Cinematic Epic</option>
+              <option value="chill">Chill Lo-fi</option>
+              <option value="corporate">Corporate Inspiring</option>
+              <option value="dramatic">Dramatic Tension</option>
+              <option value="none">No Music</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Visual Style</label>
+            <select id="visual-style">
+              <option value="cinematic">Cinematic Realistic</option>
+              <option value="anime">Anime</option>
+              <option value="cartoon">3D Cartoon</option>
+              <option value="documentary">Documentary Stock</option>
+              <option value="kinetic">Kinetic Typography</option>
+              <option value="ai-generated">AI Generated Scenes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid three">
+          <div class="form-field">
+            <label>Subtitles</label>
+            <select id="subs">
+              <option value="auto-bouncy">Auto · Bouncy Caps</option>
+              <option value="auto-clean">Auto · Clean</option>
+              <option value="auto-karaoke">Auto · Karaoke</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Pacing</label>
+            <select id="pacing">
+              <option>Fast cuts (TikTok)</option>
+              <option>Medium</option>
+              <option>Slow cinematic</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Brand Watermark</label>
+            <select id="watermark">
+              <option>None</option>
+              <option>Logo bottom-right</option>
+              <option>Channel name top</option>
+              <option>Custom PNG</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-outline" data-prev="1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" data-next="3">Next: Auto SEO <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </section>
+
+      <!-- ===== STEP 3: AUTO SEO ===== -->
+      <section class="studio-step hidden" data-step="3">
+        <div class="step-head">
+          <div>
+            <div class="step-tag">Step 3 of 5</div>
+            <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Auto SEO Pack</h2>
+            <p>AI generates titles, descriptions, hashtags &amp; tags using live trending data.</p>
+          </div>
+          <button class="btn btn-primary btn-glow" id="seo-generate">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate SEO Pack
+          </button>
+        </div>
+
+        <!-- Trending feed -->
+        <div class="trending-strip">
+          <div class="trending-head">
+            <span><i class="fa-solid fa-fire"></i> Trending right now</span>
+            <div class="trending-tabs">
+              <button class="trend-tab active" data-platform="youtube">YouTube</button>
+              <button class="trend-tab" data-platform="tiktok">TikTok</button>
+              <button class="trend-tab" data-platform="instagram">Instagram</button>
+              <button class="trend-tab" data-platform="x">X / Twitter</button>
+              <button class="trend-tab" data-platform="google">Google</button>
+            </div>
+            <button class="btn-small" id="refresh-trends"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+          <div class="trending-list" id="trending-list">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <!-- SEO outputs -->
+        <div class="seo-grid">
+          <div class="seo-card">
+            <div class="seo-card-head">
+              <label>Title <span class="muted" id="title-len">0/100</span></label>
+              <button class="link-btn" data-regen="title"><i class="fa-solid fa-rotate"></i> Variations</button>
+            </div>
+            <input type="text" id="seo-title" maxlength="100" placeholder="Will be generated…" />
+            <div class="seo-variants" id="title-variants"></div>
+          </div>
+
+          <div class="seo-card wide">
+            <div class="seo-card-head">
+              <label>Description <span class="muted" id="desc-len">0/5000</span></label>
+              <button class="link-btn" data-regen="desc"><i class="fa-solid fa-rotate"></i> Regenerate</button>
+            </div>
+            <textarea id="seo-desc" rows="6" placeholder="Will be generated…"></textarea>
+          </div>
+
+          <div class="seo-card">
+            <div class="seo-card-head">
+              <label>Hashtags <span class="muted" id="hash-count">0</span></label>
+              <button class="link-btn" data-regen="hashtags"><i class="fa-solid fa-rotate"></i> Refresh trending</button>
+            </div>
+            <div class="chip-input" id="hashtags-box"></div>
+          </div>
+
+          <div class="seo-card">
+            <div class="seo-card-head">
+              <label>YouTube Tags <span class="muted" id="tag-count">0</span></label>
+              <button class="link-btn" data-regen="tags"><i class="fa-solid fa-rotate"></i> Regenerate</button>
+            </div>
+            <div class="chip-input" id="tags-box"></div>
+          </div>
+
+          <div class="seo-card">
+            <div class="seo-card-head">
+              <label>Thumbnail Text</label>
+              <button class="link-btn" data-regen="thumb"><i class="fa-solid fa-rotate"></i> Variations</button>
+            </div>
+            <input type="text" id="seo-thumb" placeholder="3-4 punchy words" />
+          </div>
+
+          <div class="seo-card">
+            <div class="seo-card-head">
+              <label>Pinned Comment</label>
+            </div>
+            <textarea id="seo-pinned" rows="2" placeholder="Auto-pin a CTA on YouTube…"></textarea>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-outline" data-prev="2"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" data-next="4">Next: Channels <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </section>
+
+      <!-- ===== STEP 4: CHANNELS ===== -->
+      <section class="studio-step hidden" data-step="4">
+        <div class="step-head">
+          <div>
+            <div class="step-tag">Step 4 of 5</div>
+            <h2><i class="fa-solid fa-share-nodes"></i> Connect &amp; Select Channels</h2>
+            <p>Connect once with OAuth — Aura will auto-upload everywhere you toggle on.</p>
+          </div>
+        </div>
+
+        <div class="channels-grid" id="channels-grid">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="advanced-card">
+          <div class="advanced-head">
+            <i class="fa-solid fa-gear"></i>
+            <strong>Per-platform overrides</strong>
+            <small>Different caption / hashtags per channel?</small>
+          </div>
+          <div class="advanced-body">
+            <label class="row-toggle">
+              <input type="checkbox" id="per-channel-caption" />
+              <span>Use different caption per channel (auto-rewritten by AI)</span>
+            </label>
+            <label class="row-toggle">
+              <input type="checkbox" id="auto-translate" />
+              <span>Auto-translate caption for international channels</span>
+            </label>
+            <label class="row-toggle">
+              <input type="checkbox" id="auto-thumbnail" />
+              <span>Auto-generate platform-optimized thumbnail (YouTube)</span>
+            </label>
+            <label class="row-toggle">
+              <input type="checkbox" id="auto-shorts" checked />
+              <span>Cross-post Shorts/Reels/TikTok from one 9:16 master</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-outline" data-prev="3"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" data-next="5">Next: Schedule <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </section>
+
+      <!-- ===== STEP 5: SCHEDULE & PUBLISH ===== -->
+      <section class="studio-step hidden" data-step="5">
+        <div class="step-head">
+          <div>
+            <div class="step-tag">Step 5 of 5</div>
+            <h2><i class="fa-solid fa-paper-plane"></i> Schedule &amp; Publish</h2>
+            <p>Publish now, queue for the best time, or set up a recurring auto-pilot.</p>
+          </div>
+        </div>
+
+        <div class="schedule-grid">
+          <button class="sched-card active" data-mode="now">
+            <i class="fa-solid fa-bolt"></i>
+            <strong>Publish Now</strong>
+            <small>Generate &amp; upload immediately</small>
+          </button>
+          <button class="sched-card" data-mode="best">
+            <i class="fa-solid fa-chart-line"></i>
+            <strong>Best Time</strong>
+            <small>AI picks peak audience time</small>
+          </button>
+          <button class="sched-card" data-mode="custom">
+            <i class="fa-solid fa-calendar-day"></i>
+            <strong>Pick Date &amp; Time</strong>
+            <small>Schedule one upload</small>
+          </button>
+          <button class="sched-card" data-mode="recurring">
+            <i class="fa-solid fa-rotate"></i>
+            <strong>Recurring Auto-Pilot</strong>
+            <small>Daily / weekly / N per day</small>
+          </button>
+        </div>
+
+        <div class="sched-detail" id="sched-detail-custom" style="display:none;">
+          <div class="form-grid two">
+            <div class="form-field">
+              <label>Date</label>
+              <input type="date" id="sched-date" />
+            </div>
+            <div class="form-field">
+              <label>Time</label>
+              <input type="time" id="sched-time" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sched-detail" id="sched-detail-recurring" style="display:none;">
+          <div class="form-grid three">
+            <div class="form-field">
+              <label>Frequency</label>
+              <select id="rec-freq">
+                <option value="1">1 video / day</option>
+                <option value="2">2 videos / day</option>
+                <option value="3">3 videos / day</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Time slots</label>
+              <input type="text" id="rec-slots" value="09:00, 13:00, 19:00" />
+            </div>
+            <div class="form-field">
+              <label>Topic Source</label>
+              <select id="rec-source">
+                <option value="trends">Auto from trending</option>
+                <option value="niche">Stay in niche</option>
+                <option value="rss">From RSS feed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="publish-summary" id="publish-summary">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="step-nav">
+          <button class="btn btn-outline" data-prev="4"><i class="fa-solid fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary btn-lg btn-glow" id="publish-btn">
+            <i class="fa-solid fa-rocket"></i> Generate &amp; Publish
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== PUBLISH QUEUE / HISTORY ===== -->
+      <section class="queue-section">
+        <div class="section-row">
+          <h3><i class="fa-solid fa-list-ul"></i> Publish Queue &amp; History</h3>
+          <div class="queue-tabs">
+            <button class="queue-tab active" data-q="all">All</button>
+            <button class="queue-tab" data-q="processing">Processing</button>
+            <button class="queue-tab" data-q="scheduled">Scheduled</button>
+            <button class="queue-tab" data-q="published">Published</button>
+            <button class="queue-tab" data-q="failed">Failed</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queue-list">
+          <div class="queue-empty">
+            <i class="fa-solid fa-inbox"></i>
+            <p>No videos yet — generate your first one above.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== RIGHT: LIVE PREVIEW ===== -->
+    <aside class="studio-preview">
+      <div class="preview-head">
+        <div class="sidebar-title"><i class="fa-solid fa-eye"></i> Live Preview</div>
+        <div class="preview-tabs">
+          <button class="ptab active" data-ptab="yt">YT</button>
+          <button class="ptab" data-ptab="tt">TT</button>
+          <button class="ptab" data-ptab="ig">IG</button>
+        </div>
+      </div>
+
+      <!-- Video preview -->
+      <div class="preview-video" id="preview-video">
+        <div class="preview-empty">
+          <i class="fa-solid fa-film"></i>
+          <p>Video preview will appear here</p>
+        </div>
+      </div>
+
+      <!-- YT-style preview card -->
+      <div class="preview-card" id="preview-card">
+        <div class="preview-thumb">
+          <img id="preview-thumb-img" src="https://picsum.photos/seed/auraprev/400/225" alt="Thumb"/>
+          <span class="preview-thumb-text" id="preview-thumb-text">YOUR HOOK</span>
+          <span class="preview-duration">0:30</span>
+        </div>
+        <div class="preview-meta">
+          <div class="preview-channel">
+            <div class="preview-avatar">A</div>
+            <div>
+              <div class="preview-title" id="preview-title">Your AI-generated title will appear here</div>
+              <div class="preview-sub">Your Channel · 0 views · just now</div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-tags" id="preview-tags"></div>
+      </div>
+
+      <!-- Mini stats -->
+      <div class="preview-stats">
+        <div class="pstat">
+          <strong id="stat-channels">0</strong>
+          <span>Channels</span>
+        </div>
+        <div class="pstat">
+          <strong id="stat-credits">5</strong>
+          <span>Credits / video</span>
+        </div>
+        <div class="pstat">
+          <strong id="stat-eta">~2 min</strong>
+          <span>Est. render</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ===== AUTOPILOT MODAL ===== -->
+  <div class="modal-overlay hidden" id="autopilot-modal">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" id="autopilot-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="autopilot-head">
+        <i class="fa-solid fa-robot"></i>
+        <h2>Full Auto Pilot</h2>
+        <p>One niche → unlimited videos, daily, on every channel. Forever.</p>
+      </div>
+      <div class="autopilot-body">
+        <div class="form-field">
+          <label>Channel niche / theme</label>
+          <input type="text" id="ap-niche" placeholder="e.g. Daily AI news, Motivational quotes, Cricket facts…" />
+        </div>
+        <div class="form-grid two">
+          <div class="form-field">
+            <label>Videos per day</label>
+            <select id="ap-count">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Format</label>
+            <select id="ap-format">
+              <option>Shorts only</option>
+              <option>Long only</option>
+              <option>Mix shorts &amp; long</option>
+            </select>
+          </div>
+        </div>
+        <div class="autopilot-channels" id="ap-channels"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="autopilot-cancel">Cancel</button>
+        <button class="btn btn-primary btn-glow" id="autopilot-start">
+          <i class="fa-solid fa-rocket"></i> Activate Auto-Pilot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PUBLISH PROGRESS MODAL ===== -->
+  <div class="modal-overlay hidden" id="publish-modal">
+    <div class="modal-content modal-lg">
+      <div class="publish-head">
+        <h2 id="publish-modal-title"><i class="fa-solid fa-rocket"></i> Publishing…</h2>
+        <p id="publish-modal-sub">Generating video and uploading to selected channels</p>
+      </div>
+      <div class="publish-pipeline" id="publish-pipeline">
+        <!-- Filled by JS -->
+      </div>
+      <div class="modal-actions" id="publish-modal-actions" style="display:none;">
+        <button class="btn btn-outline" id="publish-modal-close">Done</button>
+        <button class="btn btn-primary" id="publish-modal-new">
+          <i class="fa-solid fa-plus"></i> Create Another
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/automate.js"></script>
+</body>
+</html>
