@@ -1,0 +1,26 @@
+{
+  "name": "aura-auto-publish-server",
+  "version": "0.1.0",
+  "description": "Backend API for AuraAI Auto-Publish Studio — handles AI script/video generation, trending feeds, OAuth, and multi-platform uploads (YouTube, TikTok, Instagram, Facebook, X, LinkedIn, Pinterest).",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "form-data": "^4.0.0",
+    "google-auth-library": "^9.14.0",
+    "googleapis": "^144.0.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.65.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
